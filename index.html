@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tríptico - Diseño Profesional</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .page {
+            background: white;
+            width: 1200px;
+            height: 850px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            display: grid;
+            grid-template-columns: repeat(3, 400px);
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .label {
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .panel {
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decoraciones abstractas mejoradas */
+        .abstract-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.08;
+            filter: blur(60px);
+        }
+
+        .shape1 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            top: -100px;
+            left: -100px;
+        }
+
+        .shape2 {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #feca57 0%, #ff9ff3 100%);
+            bottom: -75px;
+            right: -75px;
+        }
+
+        .shape3 {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #48dbfb 0%, #0abde3 100%);
+            top: 50%;
+            right: -90px;
+        }
+
+        /* Patrones de puntos decorativos */
+        .dots-pattern {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.3) 2px, transparent 2px);
+            background-size: 15px 15px;
+        }
+
+        .dots-top-right {
+            top: 20px;
+            right: 20px;
+        }
+
+        .dots-bottom-left {
+            bottom: 20px;
+            left: 20px;
+        }
+
+        /* Panel Izquierdo Anverso - Portada Mejorada */
+        .anverso .panel-left {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .anverso .panel-left::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -150px;
+            left: -150px;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.1; }
+            50% { transform: scale(1.2); opacity: 0.15; }
+        }
+
+        .logo-container {
+            margin: 20px 0 25px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-subtitle {
+            font-size: 12px;
+            color: rgba(255,255,255,0.95);
+            font-style: italic;
+            letter-spacing: 1.5px;
+            font-weight: 300;
+        }
+
+        .title-box {
+            background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.15) 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            border: 2px solid rgba(255,255,255,0.4);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-title {
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            line-height: 1.6;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .location-badge {
+            background: linear-gradient(135deg, rgba(255,192,203,0.4) 0%, rgba(255,182,193,0.3) 100%);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .team-box {
+            background: linear-gradient(135deg, rgba(255,192,203,0.4) 0%, rgba(255,182,193,0.3) 100%);
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: auto;
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .team-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #ffd89b;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .team-name {
+            font-size: 13px;
+            padding: 10px 15px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.1) 100%);
+            margin: 6px 0;
+            border-radius: 12px;
+            border-left: 4px solid #ffd89b;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+            font-weight: 400;
+        }
+
+        /* Panel Central Mejorado */
+        .anverso .panel-center {
+            background: linear-gradient(180deg, #fff5f7 0%, #ffffff 50%, #f8f9fa 100%);
+            padding: 35px 30px;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            border-bottom: 4px solid transparent;
+            border-image: linear-gradient(90deg, #ffc1e3 0%, #ff6b9d 50%, #ffc1e3 100%);
+            border-image-slice: 1;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '✦';
+            position: absolute;
+            right: 0;
+            bottom: -18px;
+            color: #ffc1e3;
+            font-size: 18px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e9 100%);
+            padding: 15px;
+            border-left: 5px solid #ff69b4;
+            border-radius: 12px;
+            margin: 12px 0;
+            box-shadow: 0 5px 15px rgba(255,105,180,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255,105,180,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+        }
+
+        .highlight-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #c2185b;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .highlight p {
+            font-size: 11px;
+            line-height: 1.6;
+            color: #555;
+            position: relative;
+            z-index: 1;
+        }
+
+        .list-section {
+            margin: 12px 0;
+        }
+
+        .list-section h3 {
+            font-size: 13px;
+            color: #8e24aa;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .list-section ul {
+            margin-left: 16px;
+        }
+
+        .list-section li {
+            font-size: 10px;
+            line-height: 1.7;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 400;
+        }
+
+        .benefit-grid {
+            display: grid;
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        .benefit-item {
+            background: linear-gradient(135deg, #ffffff 0%, #fff5f8 100%);
+            padding: 12px;
+            border-radius: 12px;
+            border-left: 4px solid #ba68c8;
+            font-size: 10px;
+            box-shadow: 0 4px 12px rgba(186,104,200,0.2);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .benefit-item::before {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(186,104,200,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -30px;
+            right: -30px;
+        }
+
+        .benefit-item strong {
+            color: #8e24aa;
+            font-weight: 700;
+        }
+
+        /* Panel Derecho Anverso Mejorado */
+        .anverso .panel-right {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .anverso .panel-right::after {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -125px;
+            right: -125px;
+        }
+
+        .white-section-title {
+            font-size: 20px;
+            color: white;
+            font-weight: 700;
+            border-bottom: 4px solid #ffd89b;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .white-highlight {
+            background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.15) 100%);
+            padding: 15px;
+            border-left: 5px solid #ffc1e3;
+            border-radius: 12px;
+            margin: 12px 0;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .white-list-section {
+            margin: 12px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .white-list-section h3 {
+            font-size: 13px;
+            color: #ffd89b;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .white-list-section ul {
+            margin-left: 16px;
+        }
+
+        .white-list-section li {
+            font-size: 10px;
+            line-height: 1.7;
+            margin-bottom: 5px;
+            font-weight: 400;
+        }
+
+        .info-box {
+            background: rgba(255,255,255,0.2);
+            padding: 12px;
+            border-radius: 12px;
+            margin: 8px 0;
+            font-size: 10px;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* REVERSO Mejorado */
+        .reverso .panel-left {
+            background: linear-gradient(180deg, #fff5f7 0%, #ffffff 50%, #f8f9fa 100%);
+            position: relative;
+        }
+
+        .reverso .panel-center {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reverso .panel-right {
+            background: linear-gradient(180deg, #ffffff 0%, #fff5f7 50%, #f8f9fa 100%);
+            position: relative;
+        }
+
+        .institution-box {
+            background: linear-gradient(135deg, #ffffff 0%, #fff0f5 100%);
+            padding: 18px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 3px solid #ba68c8;
+            box-shadow: 0 8px 20px rgba(186,104,200,0.25);
+            position: relative;
+            z-index: 2;
+        }
+
+        .institution-name {
+            font-size: 16px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 2px solid rgba(255,255,255,0.4);
+            text-align: center;
+            font-size: 10px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+        }
+
+        .problem-box {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 14px;
+            border-left: 5px solid #ff6f00;
+            border-radius: 12px;
+            margin: 10px 0;
+            box-shadow: 0 5px 15px rgba(255,111,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-box::before {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(255,111,0,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -40px;
+            right: -40px;
+        }
+
+        .solution-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 14px;
+            border-left: 5px solid #4caf50;
+            border-radius: 12px;
+            margin: 10px 0;
+            box-shadow: 0 5px 15px rgba(76,175,80,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solution-box::before {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(76,175,80,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -40px;
+            right: -40px;
+        }
+
+        .decorative-line {
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, #ffc1e3 20%, #ff6b9d 50%, #ffc1e3 80%, transparent 100%);
+            margin: 15px 0;
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(255,105,180,0.3);
+        }
+
+        /* Iconos decorativos mejorados */
+        .icon-badge {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #ffd89b 0%, #f0a500 100%);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            margin-right: 8px;
+            box-shadow: 0 3px 8px rgba(240,165,0,0.4);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- ANVERSO -->
+    <div class="label">✨ ANVERSO (Cara Frontal) ✨</div>
+    <div class="page anverso">
+        <!-- Panel Izquierdo - Portada -->
+        <div class="panel panel-left">
+            <div class="abstract-shape shape1"></div>
+            <div class="abstract-shape shape2"></div>
+            <div class="dots-pattern dots-top-right"></div>
+            
+            <div class="logo-container">
+                <svg width="140" height="80" viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#d4a574;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#f0a500;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#d4a574;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#1e3c72;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#2a5298;stop-opacity:1" />
+                        </linearGradient>
+                        <filter id="shadow">
+                            <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+                        </filter>
+                    </defs>
+                    <rect x="20" y="30" width="100" height="90" rx="15" fill="url(#goldGradient)" filter="url(#shadow)"/>
+                    <path d="M 50 50 L 80 75 L 50 100 Z" fill="#1e3c72"/>
+                    <path d="M 60 60 L 75 75 L 60 90 Z" fill="url(#goldGradient)"/>
+                    <text x="140" y="85" font-family="'Poppins', sans-serif" font-size="48" font-weight="bold" fill="url(#blueGradient)" filter="url(#shadow)">D&V</text>
+                    <text x="140" y="115" font-family="'Poppins', sans-serif" font-size="32" font-weight="bold" fill="url(#blueGradient)">INNOVATE</text>
+                </svg>
+                <div class="logo-subtitle">Transformando ideas en software</div>
+            </div>
+
+            <div class="decorative-line"></div>
+
+            <div class="title-box">
+                <div class="main-title">
+                    🌸 SISTEMA DE GESTIÓN DE INVENTARIO LIBRERÍA "ANTHONET" 🌸
+                </div>
+                <div class="subtitle">
+                    Desarrollado con Java y MySQL para optimizar el control de productos en Satélite Norte, Warnes
+                </div>
+            </div>
+
+            <div class="location-badge">
+                <div style="font-size: 13px; font-weight: 700; margin-bottom: 8px; color: #ffd89b; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">📍 Ubicación</div>
+                <div style="font-size: 11px; line-height: 1.5; font-weight: 400;">Librería "Anthonet"<br>Satélite Norte<br>Municipio Warnes, Santa Cruz</div>
+            </div>
+
+            <div class="team-box">
+                <div class="team-title">👩‍💻 DESARROLLADORAS</div>
+                <div class="team-name">✨ Daniela Nina Chambi</div>
+                <div class="team-name">✨ Vaneza Rodriguez Herbas</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 15px; font-size: 11px; opacity: 0.95; position: relative; z-index: 2; font-weight: 400;">
+                ✦ Proyecto Final de Grado ✦<br>
+                <span style="font-weight: 600;">BTH - Gestión 2025</span>
+            </div>
+        </div>
+
+        <!-- Panel Central -->
+        <div class="panel panel-center">
+            <div class="abstract-shape shape3"></div>
+            <div class="dots-pattern dots-bottom-left"></div>
+            
+            <div class="section-title">EL PROBLEMA</div>
+            
+            <div class="problem-box">
+                <div style="font-weight: 700; font-size: 11px; margin-bottom: 6px; color: #d84315; position: relative; z-index: 1;">⚠️ Situación Actual</div>
+                <div style="font-size: 10px; line-height: 1.6; position: relative; z-index: 1;">La librería enfrenta desafíos en la gestión administrativa que afectan su rentabilidad y eficiencia operativa.</div>
+            </div>
+
+            <div class="list-section">
+                <h3>Problemas Identificados:</h3>
+                <ul>
+                    <li>❌ Sin registro detallado de ventas</li>
+                    <li>❌ Desconocimiento del stock real</li>
+                    <li>❌ Confusión con precios de productos</li>
+                    <li>❌ Pérdida de materiales guardados</li>
+                    <li>❌ Impacto económico negativo</li>
+                </ul>
+            </div>
+
+            <div class="decorative-line"></div>
+
+            <div class="section-title">LA SOLUCIÓN</div>
+            
+            <div class="solution-box">
+                <div style="font-weight: 700; font-size: 11px; margin-bottom: 6px; color: #2e7d32; position: relative; z-index: 1;">✓ Sistema Integral</div>
+                <div style="font-size: 10px; line-height: 1.6; position: relative; z-index: 1;">Software completo que automatiza la gestión administrativa y proporciona control total del inventario.</div>
+            </div>
+
+            <div class="section-title" style="margin-top: 18px;">BENEFICIOS CLAVE</div>
+            
+            <div class="benefit-grid">
+                <div class="benefit-item">
+                    <strong>📊 Control Total:</strong> Seguimiento preciso de productos y stock en tiempo real
+                </div>
+                <div class="benefit-item">
+                    <strong>🎯 Reducción de Errores:</strong> Automatización de procesos críticos del negocio
+                </div>
+                <div class="benefit-item">
+                    <strong>👥 Mejor Atención:</strong> Información instantánea para atender clientes
+                </div>
+                <div class="benefit-item">
+                    <strong>📈 Análisis de Ventas:</strong> Identificación de productos más vendidos
+                </div>
+                <div class="benefit-item">
+                    <strong>💰 Ahorro Económico:</strong> Minimización de pérdidas por extravíos
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Derecho -->
+        <div class="panel panel-right">
+            <div class="abstract-shape shape2"></div>
+            <div class="dots-pattern dots-top-right"></div>
+            
+            <div class="white-section-title">OBJETIVOS</div>
+            
+            <div class="white-highlight">
+                <div style="font-weight: 700; font-size: 12px; margin-bottom: 7px; color: #ffd89b;">🎯 Objetivo General</div>
+                <div style="font-size: 10px; line-height: 1.6; font-weight: 400;">
+                    Desarrollar un sistema integral de gestión utilizando Java y MySQL para automatizar registros, reducir errores y optimizar el control de inventario.
+                </div>
+            </div>
+
+            <div class="white-list-section">
+                <h3>📋 Objetivos Específicos:</h3>
+                <ul>
+                    <li>✦ Analizar necesidades del negocio</li>
+                    <li>✦ Desarrollar interfaz con Java Swing</li>
+                    <li>✦ Diseñar base de datos en MySQL</li>
+                    <li>✦ Implementar periodo de prueba</li>
+                </ul>
+            </div>
+
+            <div class="white-section-title" style="margin-top: 18px;">TECNOLOGÍAS</div>
+            
+            <div class="info-box">
+                <div style="font-weight: 700; margin-bottom: 5px; color: #ffd89b;">💻 Lenguaje de Programación:</div>
+                <div style="font-weight: 400;">Java con librerías Swing para interfaz gráfica intuitiva y amigable</div>
+            </div>
+
+            <div class="info-box">
+                <div style="font-weight: 700; margin-bottom: 5px; color: #ffd89b;">🗄️ Base de Datos:</div>
+                <div style="font-weight: 400;">MySQL para almacenamiento seguro y gestión eficiente de datos</div>
+            </div>
+
+            <div class="white-section-title" style="margin-top: 18px;">CRONOGRAMA</div>
+            
+            <div class="white-list-section">
+                <ul style="font-size: 9px;">
+                    <li><strong>Junio 2025:</strong> Análisis de requerimientos</li>
+                    <li><strong>Junio-Julio:</strong> Etapa de diseño del sistema</li>
+                    <li><strong>Julio-Agosto:</strong> Desarrollo y programación</li>
+                    <li><strong>Septiembre:</strong> Periodo de pruebas exhaustivas</li>
+                    <li><strong>Octubre-Nov:</strong> Implementación final en librería</li>
+                </ul>
+            </div>
+
+            <div style="background: linear-gradient(135deg, rgba(255,192,203,0.4) 0%, rgba(255,182,193,0.3) 100%); padding: 15px; border-radius: 15px; margin-top: 15px; text-align: center; border: 2px solid rgba(255,255,255,0.4); box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                <div style="font-size: 13px; font-weight: 700; color: #ffd89b; margin-bottom: 5px; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">⏱️ Duración Total</div>
+                <div style="font-size: 20px; font-weight: 700; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">5 MESES</div>
+                <div style="font-size: 9px; margin-top: 3px; font-weight: 400;">Junio - Noviembre 2025</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REVERSO -->
+    <div class="label" style="margin-top: 40px;">✨ REVERSO (Cara Posterior) ✨</div>
+    <div class="page reverso">
+        <!-- Panel Izquierdo del Reverso -->
+        <div class="panel panel-left">
+            <div class="abstract-shape shape1"></div>
+            <div class="dots-pattern dots-top-right"></div>
+            
+            <div class="section-title">JUSTIFICACIÓN</div>
+            
+            <div class="highlight">
+                <div style="font-size: 10px; line-height: 1.7; position: relative; z-index: 1;">
+                    En Satélite Norte, Municipio Warnes, identificamos la necesidad urgente de modernizar la gestión en pequeños negocios locales. La librería "Anthonet" representa un caso ejemplar donde la tecnología puede transformar operaciones y mejorar significativamente la rentabilidad.
+                </div>
+            </div>
+
+            <div class="list-section">
+                <h3>Impacto del Proyecto:</h3>
+                <ul>
+                    <li>✓ Soluciona problemas administrativos inmediatos</li>
+                    <li>✓ Moderniza procesos operativos del negocio</li>
+                    <li>✓ Modelo replicable en otros comercios locales</li>
+                    <li>✓ Impulsa el desarrollo tecnológico regional</li>
+                </ul>
+            </div>
+
+            <div class="decorative-line"></div>
+
+            <div class="section-title">RECURSOS DEL PROYECTO</div>
+            
+            <div class="highlight">
+                <div class="highlight-title">💼 Inversión Total: 13,679 Bs</div>
+            </div>
+
+            <div class="list-section">
+                <h3>💻 Equipamiento Tecnológico:</h3>
+                <ul>
+                    <li>1 Laptop HP Probook 650 G1 - 5,100 Bs</li>
+                    <li>1 Laptop HP 250 G9 - 7,589 Bs</li>
+                    <li>Servicio de Internet Entel - 990 Bs</li>
+                </ul>
+            </div>
+
+            <div class="list-section">
+                <h3>📊 Costos Operativos:</h3>
+                <ul>
+                    <li>Mensualidad de Wi-Fi: 99 Bs</li>
+                    <li>Factura de luz: 124.20 Bs</li>
+                    <li>Transporte y datos móviles: 7 Bs</li>
+                </ul>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #fff0f5 0%, #ffe4e9 100%); padding: 15px; border-radius: 15px; margin-top: 15px; text-align: center; border: 3px solid #ffc1e3; box-shadow: 0 5px 15px rgba(255,105,180,0.25);">
+                <div style="font-size: 11px; font-weight: 700; color: #c2185b;">
+                    📚 Proyecto Final de Grado<br>
+                    <span style="font-weight: 600;">Técnico Medio en Sistemas Informática</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Central del Reverso -->
+        <div class="panel panel-center">
+            <div class="abstract-shape shape2"></div>
+            <div class="abstract-shape shape3"></div>
+            <div class="dots-pattern dots-bottom-left"></div>
+            
+            <div class="white-section-title">INSTITUCIÓN EDUCATIVA</div>
+            
+            <div style="background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,240,245,0.95) 100%); padding: 20px; border-radius: 18px; margin-bottom: 18px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); border: 2px solid rgba(186,104,200,0.3);">
+                <div class="institution-name">
+                    BACHILLERATO TÉCNICO HUMANÍSTICO
+                </div>
+                <div style="text-align: center; font-size: 14px; color: #8e24aa; font-weight: 700; margin: 10px 0; font-family: 'Playfair Display', serif;">
+                    "NÚCLEO EDUCATIVO LAS GAMAS"
+                </div>
+                <div style="text-align: center; font-size: 11px; color: #666; font-style: italic; font-weight: 400;">
+                    Campo Rosso 4 de Abril
+                </div>
+            </div>
+
+            <div class="white-section-title">EQUIPO ACADÉMICO</div>
+            
+            <div class="info-box">
+                <div style="font-weight: 700; color: #ffd89b; margin-bottom: 5px;">👤 Presidente Comité BTH:</div>
+                <div style="font-weight: 400;">Lic. Edwin Eliseo Huayllani Silvestre</div>
+            </div>
+
+            <div class="info-box">
+                <div style="font-weight: 700; color: #ffd89b; margin-bottom: 5px;">👨‍🏫 Docente de Especialidad:</div>
+                <div style="font-weight: 400;">Lic. Juan David Uscamayta Ramos</div>
+            </div>
+
+            <div class="info-box">
+                <div style="font-weight: 700; color: #ffd89b; margin-bottom: 5px;">👩‍🏫 Docente Tutor:</div>
+                <div style="font-weight: 400;">Lic. Reyna Mamani Aruni</div>
+            </div>
+
+            <div class="white-section-title" style="margin-top: 18px;">AGRADECIMIENTOS</div>
+            
+            <div style="background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,192,203,0.2) 100%); padding: 15px; border-radius: 15px; font-size: 10px; line-height: 1.7; text-align: justify; border: 2px solid rgba(255,255,255,0.3); box-shadow: 0 5px 15px rgba(0,0,0,0.15); font-weight: 400;">
+                Agradecemos primeramente a Dios por brindarnos sabiduría y fortaleza en este camino. A la Unidad Educativa Técnico Humanístico Campo Rosso 4 de Abril por su dedicación excepcional en nuestra formación profesional y técnica.
+            </div>
+
+            <div class="footer">
+                <div style="font-size: 12px; font-weight: 700; margin-bottom: 5px;">📍 WARNES, SANTA CRUZ - BOLIVIA</div>
+                <div style="font-weight: 600;">✦ Gestión 2025 ✦</div>
+            </div>
+        </div>
+
+        <!-- Panel Derecho del Reverso -->
+        <div class="panel panel-right">
+            <div class="abstract-shape shape3"></div>
+            <div class="dots-pattern dots-bottom-left"></div>
+            
+            <div class="section-title">DEDICATORIA</div>
+            
+            <div style="background: linear-gradient(135deg, #fff0f5 0%, #ffe4e9 100%); padding: 18px; border-radius: 15px; border-left: 5px solid #ff69b4; box-shadow: 0 6px 18px rgba(255,105,180,0.25); position: relative; overflow: hidden;">
+                <div style="position: absolute; width: 100px; height: 100px; background: radial-gradient(circle, rgba(255,105,180,0.1) 0%, transparent 70%); border-radius: 50%; top: -50px; right: -50px;"></div>
+                <div style="font-size: 10px; line-height: 1.8; text-align: justify; color: #555; font-weight: 400; position: relative; z-index: 1;">
+                    A nuestras madres y padres, principales cimientos de nuestras vidas. Les dedicamos este proyecto como muestra de gratitud por su amor incondicional, paciencia y guía constante en nuestro sendero. A nuestro docente del área de Sistemas Informáticos, por sus valiosas enseñanzas que hoy nos permiten desarrollar exitosamente este proyecto.
+                </div>
+            </div>
+
+            <div class="decorative-line"></div>
+
+            <div class="section-title" style="margin-top: 18px;">CARACTERÍSTICAS DEL SISTEMA</div>
+            
+            <div class="list-section">
+                <h3>🖥️ Funcionalidades Principales:</h3>
+                <ul>
+                    <li>✦ Registro completo y control de productos</li>
+                    <li>✦ Gestión de inventario en tiempo real</li>
+                    <li>✦ Registro detallado de ventas diarias</li>
+                    <li>✦ Control automático de precios y stock</li>
+                    <li>✦ Reportes y análisis estadísticos de ventas</li>
+                    <li>✦ Interfaz gráfica intuitiva y amigable</li>
+                    <li>✦ Base de datos segura y confiable</li>
+                </ul>
+            </div>
+
+            <div class="section-title" style="margin-top: 18px;">CONTACTO</div>
+            
+            <div style="background: linear-gradient(135deg, #fff0f5 0%, #ffe4e9 100%); padding: 18px; border-radius: 15px; border: 3px solid #ffc1e3; box-shadow: 0 6px 18px rgba(255,105,180,0.25);">
+                <div style="text-align: center; margin-bottom: 12px;">
+                    <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="contactGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#d4a574;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#f0a500;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#d4a574;stop-opacity:1" />
+                            </linearGradient>
+                            <filter id="contactShadow">
+                                <feDropShadow dx="2" dy="2" stdDeviation="2" flood-opacity="0.3"/>
+                            </filter>
+                        </defs>
+                        <rect x="15" y="25" width="35" height="50" rx="7" fill="url(#contactGold)" filter="url(#contactShadow)"/>
+                        <path d="M 25 38 L 38 50 L 25 62 Z" fill="#1e3c72"/>
+                        <path d="M 28 43 L 36 50 L 28 57 Z" fill="url(#contactGold)"/>
+                    </svg>
+                </div>
+                <div style="text-align: center; font-size: 24px; font-weight: 700; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; font-family: 'Playfair Display', serif;">
+                    D&V INNOVATE
+                </div>
+                <div style="text-align: center; font-size: 11px; color: #8e24aa; font-style: italic; margin-bottom: 15px; font-weight: 400;">
+                    Transformando ideas en software
+                </div>
+            </div>
+
+            <div style="margin-top: 18px; text-align: center; padding: 15px; background: linear-gradient(135deg, #ffffff 0%, #fff5f8 100%); border-radius: 15px; box-shadow: 0 4px 12px rgba(186,104,200,0.2); border: 2px solid #e1bee7;">
+                <div style="font-size: 10px; color: #666; line-height: 1.8; font-weight: 400;">
+                    <strong style="color: #8e24aa; font-weight: 700;">✦ Desarrolladoras ✦</strong><br>
+                    Daniela Nina Chambi<br>
+                    Vaneza Rodriguez Herbas<br><br>
+                    <strong style="color: #8e24aa; font-weight: 700;">📚 Proyecto Final de Grado</strong><br>
+                    BTH - Sistemas Informática<br>
+                    <span style="font-weight: 600;">Gestión 2025</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
